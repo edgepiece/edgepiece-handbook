@@ -32,12 +32,12 @@ Each repo requires the checks that apply to it. A check is added to the ruleset 
 
 | Check | Repos |
 |---|---|
-| `pr-title` | All |
+| `pr-title / check` | All |
 | `lint` | Repos with a Dockerfile or workflows |
 | `build-and-smoke-test` | Repos that build an image |
-| `release-dry-run` | Repos that release |
+| `release-dry-run / check` | Repos that release |
 
-Required checks are matched by job name. A job that is skipped counts as passing, so a skipped job is never proof a check ran.
+Required checks are matched by name. A job in the repo's own workflow is named by its job id (`lint`). A check from a shared template is named `<caller job> / <template job>`, so the caller job `pr-title` running the template job `check` reports as `pr-title / check`. A job that is skipped counts as passing, so a skipped job is never proof a check ran.
 
 ## Known gaps
 - Branch protection on private repos needs a paid plan. Edgepiece repos are public.
@@ -48,5 +48,5 @@ Required checks are matched by job name. A job that is skipped counts as passing
 2. Set the merge settings above.
 3. Create the `protect-main` ruleset with no required checks.
 4. Prove it: a direct push to `main` is rejected.
-5. Add each required check to the ruleset as it lands. Prove each one turns red on a throwaway PR.
+5. Add each required check to the ruleset as it lands. Prove each one turns red on a throwaway PR. Switching a check from local to a template changes its name: let the new name report on the PR, update the ruleset to it, then merge.
 6. Add the repo to the org Project and the workspace file.
