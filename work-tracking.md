@@ -11,6 +11,7 @@ How work is requested, tracked and shipped. Applies to every Edgepiece repo.
 ## Where things live
 - Issues live in the repo that owns the work.
 - One org-level GitHub Project, "Edgepiece", shows issues from all repos.
+- Issues reach the Project in one of two ways. GitHub's free plan allows one auto-add workflow per project, and it covers `edgepiece-storefront`. In every other repo the issue is added when it is filed: `gh issue create --project Edgepiece` (or the Projects field in the web form).
 - Requests between teams (for example, to Platform) are issues in the owning team's repo.
 - Product slices (see [business.md](business.md)) are parent issues. Their pieces are sub-issues.
 
